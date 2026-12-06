@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]  # B008: FastAPI Depends() in defaults is the intended pattern
+[tool.pytest.ini_options]
+pythonpath = ["packages/risk_scoring", "packages/view_builder", "packages/monitoring", "packages/agents", "apps/worker", "packages/guardrails", "packages/sql_firewall", "packages/contracts", "packages/core", "packages/database", "packages/ai_gateway", "apps/api", "tools/architecture-check"]
+testpaths = ["database", "packages", "apps", "tools", "evals"]

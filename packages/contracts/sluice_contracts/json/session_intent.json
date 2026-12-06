@@ -1,0 +1,56 @@
+{
+  "name": "session_intent",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "topics": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "activity_type": {
+        "type": "string",
+        "enum": [
+          "explore",
+          "aggregate",
+          "row_level",
+          "export",
+          "join",
+          "other"
+        ]
+      },
+      "specificity": {
+        "type": "string",
+        "enum": [
+          "broad",
+          "targeted",
+          "individual"
+        ]
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "activity_type",
+      "specificity",
+      "confidence"
+    ],
+    "additionalProperties": false
+  }
+}

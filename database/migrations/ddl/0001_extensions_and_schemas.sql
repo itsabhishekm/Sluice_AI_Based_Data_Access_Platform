@@ -1,0 +1,10 @@
+-- schema: public
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE SCHEMA identity;
+CREATE SCHEMA access;
+CREATE SCHEMA catalog;
+CREATE SCHEMA workspace;
+CREATE SCHEMA chat;
+CREATE SCHEMA monitor;
+CREATE SCHEMA platform;

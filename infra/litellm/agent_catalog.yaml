@@ -1,0 +1,7 @@
+# Agent gateway: which sub agents each role may use. Edit here, not in code.
+# The planner reads this per role, and its output is rejected if it names an agent outside the list.
+agents:
+  retrieval:    {roles: [visitor, researcher, admin], tools: [catalog_search], description: Metadata and knowledge chat}
+  analyzer:     {roles: [researcher], tools: [run_select], description: Read-only SQL over granted views}
+  create_api:   {roles: [researcher], tools: [create_view], description: Builds a view definition}
+  admin_assist: {roles: [admin],      tools: [read_control_plane], description: Read-only admin assistant}

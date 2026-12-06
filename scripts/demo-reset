@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Reset the platform to a clean demo state. See scripts/demo_reset.py for the settings it needs.
+exec python3 "$(dirname "$0")/demo_reset.py" "$@"

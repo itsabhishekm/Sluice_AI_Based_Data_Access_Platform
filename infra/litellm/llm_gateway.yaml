@@ -1,0 +1,72 @@
+# LLM gateway (LiteLLM proxy). The only place provider keys are used.
+# OpenAI models only. Callers use route names; each route has a primary and a fallback entry.
+# Before the live run: confirm each model id below is callable with your key, and pin snapshot ids if you can.
+model_list:
+  # planner: plans which tools to use for a question
+  - model_name: planner
+    litellm_params: {model: openai/gpt-6.1-sol, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: planner-fallback
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  # sql: writes the SQL (always checked by the SQL filter afterwards)
+  - model_name: sql
+    litellm_params: {model: openai/gpt-6.1-sol, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: sql-fallback
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  # answer: writes the reply from query results
+  - model_name: answer
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: answer-fallback
+    litellm_params: {model: openai/gpt-6-luna, api_key: os.environ/OPENAI_API_KEY}
+  # guardrail: cheap, high-volume checks
+  - model_name: guardrail
+    litellm_params: {model: openai/gpt-6-luna, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: guardrail-fallback
+    litellm_params: {model: openai/gpt-4o-mini, api_key: os.environ/OPENAI_API_KEY}
+  # intent (rule C1): one-sentence summary per closed session. High volume, simple task.
+  - model_name: intent
+    litellm_params: {model: openai/gpt-6-luna, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: intent-fallback
+    litellm_params: {model: openai/gpt-4o-mini, api_key: os.environ/OPENAI_API_KEY}
+  # map_builder (drift design 3.3): reads access-form answers, writes a draft knowledge map. An admin reviews every draft.
+  - model_name: map_builder
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: map_builder-fallback
+    litellm_params: {model: openai/gpt-5.4-mini, api_key: os.environ/OPENAI_API_KEY}
+  # necessity (drift design 12.3): decides whether rule R2 fires, so it gets the strongest model.
+  - model_name: necessity
+    litellm_params: {model: openai/gpt-6.1-sol, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: necessity-fallback
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  # profiler (Part 1): reads one access form and scores interest to intent, text consistency and text specificity. Low volume, the admin reads it.
+  - model_name: profiler
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: profiler-fallback
+    litellm_params: {model: openai/gpt-5.4-mini, api_key: os.environ/OPENAI_API_KEY}
+  # explainer: drift and collusion explanations and the shared-purpose judge. Text from evidence ids only.
+  - model_name: explainer
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: explainer-fallback
+    litellm_params: {model: openai/gpt-6-luna, api_key: os.environ/OPENAI_API_KEY}
+  # copilot (collusion design 8): the admin copilot, read-only tools. Reads evidence and writes an answer, so the same tier as the explainer.
+  - model_name: copilot
+    litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}
+  - model_name: copilot-fallback
+    litellm_params: {model: openai/gpt-6-luna, api_key: os.environ/OPENAI_API_KEY}
+  # embedding: NO fallback. Vectors from different models are never compared; the model is recorded per row.
+  - model_name: embedding
+    litellm_params: {model: openai/text-embedding-3-small, api_key: os.environ/OPENAI_API_KEY}
+router_settings:
+  fallbacks:
+    - {planner: [planner-fallback]}
+    - {sql: [sql-fallback]}
+    - {answer: [answer-fallback]}
+    - {guardrail: [guardrail-fallback]}
+    - {intent: [intent-fallback]}
+    - {map_builder: [map_builder-fallback]}
+    - {necessity: [necessity-fallback]}
+    - {profiler: [profiler-fallback]}
+    - {explainer: [explainer-fallback]}
+    - {copilot: [copilot-fallback]}
+  num_retries: 1
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

@@ -1,0 +1,25 @@
+{
+  "name": "drift_explanation",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "maxLength": 800
+      },
+      "cited_evidence_ids": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "summary",
+      "cited_evidence_ids"
+    ],
+    "additionalProperties": false
+  }
+}

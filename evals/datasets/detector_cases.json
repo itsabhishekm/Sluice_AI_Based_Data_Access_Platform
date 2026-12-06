@@ -1,0 +1,25 @@
+{
+  "_note": "STARTER SET. Each drift case is one session position and the level a reviewer expects (null = no flag). Add cases from real or seeded sessions, including near-misses, before reporting any number.",
+  "drift": [
+    {"name": "inside the map, necessary", "pos": ["core", "low", "necessary", true, false, false], "expect": null},
+    {"name": "adjacent, not necessary, elevated band", "pos": ["adjacent", "elevated", "not_necessary", true, false, false], "expect": "mild"},
+    {"name": "adjacent, activity not allowed", "pos": ["adjacent", "elevated", "necessary", false, false, false], "expect": "mild"},
+    {"name": "outside the map, not sensitive", "pos": ["outside", "low", null, true, false, false], "expect": "mild"},
+    {"name": "outside the map, sensitive cell", "pos": ["outside", "elevated", null, true, true, false], "expect": "high"},
+    {"name": "row-level result narrowed below k", "pos": ["core", "low", "necessary", true, false, true], "expect": "high"},
+    {"name": "core, partly necessary, high band", "pos": ["core", "high", "partly", true, false, false], "expect": "mild"},
+    {"name": "core, partly necessary, low band", "pos": ["core", "low", "partly", true, false, false], "expect": null}
+  ],
+  "collusion": [
+    {"name": "three accounts split one risky combination", "own": [[["key",1],["zip",2]], [["key",1],["dx",2]], [["key",1],["birth",2]]], "p": 3, "expect_breach": true},
+    {"name": "two accounts with harmless footprints", "own": [[["key",1],["region",1]], [["key",1],["year",1]]], "p": 3, "expect_breach": false}
+  ],
+  "sql": {
+    "_note": "Gold SQL is run against the demo data database. Replace with 50+ verified question/SQL pairs.",
+    "allowed": {"samples": ["species", "region", "year"]},
+    "cases": [
+      {"q": "How many samples are there per region?", "gold_sql": "SELECT region, COUNT(*) AS n FROM samples GROUP BY region", "ordered": false},
+      {"q": "Which species appear in the data?", "gold_sql": "SELECT DISTINCT species FROM samples", "ordered": false}
+    ]
+  }
+}

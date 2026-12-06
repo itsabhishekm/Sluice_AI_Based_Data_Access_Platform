@@ -1,0 +1,40 @@
+{
+  "name": "necessity",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "necessary",
+          "partly",
+          "not_necessary"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "cells_needed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "cells_not_needed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "verdict",
+      "reason",
+      "cells_needed",
+      "cells_not_needed"
+    ],
+    "additionalProperties": false
+  }
+}

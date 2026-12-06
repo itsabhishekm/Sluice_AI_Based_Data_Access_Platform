@@ -1,0 +1,23 @@
+# Local stack. Langfuse is not included: use Langfuse Cloud or run its own compose file next to this one.
+# The project name stays "deploy" (this folder was called deploy/), so the existing containers and data volumes are reused.
+name: deploy
+services:
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: sluice, POSTGRES_PASSWORD: sluice, POSTGRES_DB: sluice}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file: ../.env
+    volumes: ["./litellm/llm_gateway.yaml:/app/config.yaml:ro"]
+    ports: ["4000:4000"]
+volumes: {pgdata: {}, qdrant: {}}

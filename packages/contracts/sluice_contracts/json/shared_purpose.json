@@ -1,0 +1,37 @@
+{
+  "name": "shared_purpose",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "plausibility": {
+        "type": "string",
+        "enum": [
+          "plausible_joint_work",
+          "partly_plausible",
+          "not_plausible"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "overlapping_topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "missing_declaration": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "plausibility",
+      "reason",
+      "overlapping_topics",
+      "missing_declaration"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,30 @@
+# Runtime. Install with:  pip install -r requirements.txt
+# Versions are the ones the tests were run with (Python 3.12 or newer; 3.13 was used).
+fastapi>=0.110,<1
+uvicorn>=0.30
+pydantic>=2.8,<3
+sqlalchemy>=2.0,<2.2
+psycopg[binary]>=3.2,<4
+alembic>=1.13
+sqlglot>=25
+numpy>=1.26
+httpx>=0.27
+pyjwt>=2.8
+pyyaml>=6
+openai>=1.40        # the LiteLLM gateway speaks the OpenAI protocol; needed for any live model call
+redis>=5            # only used when SLUICE_REDIS_URL is set
+langfuse>=3         # only used when LANGFUSE_* keys are set
+
+# The platform's own packages (editable, so the code you edit is the code that runs)
+-e packages/contracts
+-e packages/core
+-e packages/database
+-e packages/ai_gateway
+-e packages/guardrails
+-e packages/sql_firewall
+-e packages/agents
+-e packages/risk_scoring
+-e packages/view_builder
+-e packages/monitoring
+-e apps/api
+-e apps/worker

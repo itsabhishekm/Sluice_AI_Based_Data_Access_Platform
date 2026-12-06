@@ -1,0 +1,49 @@
+# ---- Secrets ---------------------------------------------------------------
+# Real settings and keys. .env.example is the template and is committed.
+.env
+.env.*
+!.env.example
+
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.venv/
+venv/
+env/
+
+# Test, lint and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---- Web app (apps/web) -----------------------------------------------------
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---- Run time --------------------------------------------------------------
+logs/
+*.log
+*.jsonl
+
+# Local backups made before restructuring (not part of the code)
+_backup/
+*.zip
+*.tar.gz
+
+# ---- Editors and operating systems -----------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office lock files left open while a document is being edited
+~$*

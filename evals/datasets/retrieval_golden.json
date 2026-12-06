@@ -1,0 +1,20 @@
+{
+  "_note": "STARTER SET. The entries and questions are synthetic placeholders so the harness runs end to end. Replace them with entries exported from your real catalog and 50+ questions with hand-labelled relevant ids before reporting any number.",
+  "entries": [
+    {"type": "table", "id": "t_flu", "label": "influenza_samples", "text": "Influenza surveillance samples by collection year and region"},
+    {"type": "table", "id": "t_gen", "label": "genomic_variants", "text": "Variant calls per sample with gene, position and allele frequency"},
+    {"type": "table", "id": "t_out", "label": "clinical_outcomes", "text": "Patient outcomes such as hospitalisation, recovery time and mortality"},
+    {"type": "table", "id": "t_demo", "label": "patient_demographics", "text": "Age band, sex, ancestry and postcode prefix of enrolled patients"},
+    {"type": "column", "id": "c_region", "label": "influenza_samples.region", "text": "Geographic region where the sample was collected"},
+    {"type": "column", "id": "c_gene", "label": "genomic_variants.gene", "text": "Gene symbol affected by the variant"},
+    {"type": "column", "id": "c_hosp", "label": "clinical_outcomes.hospitalised", "text": "Whether the patient was admitted to hospital"}
+  ],
+  "queries": [
+    {"q": "What flu surveillance data do you have?", "relevant": ["t_flu"]},
+    {"q": "Which gene is affected by a variant?", "relevant": ["c_gene", "t_gen"]},
+    {"q": "Do you have hospital admission outcomes?", "relevant": ["c_hosp", "t_out"]},
+    {"q": "Where were the influenza samples collected?", "relevant": ["c_region", "t_flu"]},
+    {"q": "Data on patient ancestry and age", "relevant": ["t_demo"]},
+    {"q": "allele frequency of mutations", "relevant": ["t_gen"]}
+  ]
+}

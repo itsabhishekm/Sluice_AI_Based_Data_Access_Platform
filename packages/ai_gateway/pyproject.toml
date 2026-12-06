@@ -1,0 +1,13 @@
+[project]
+name = "sluice-ai-gateway"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2", "pyyaml", "httpx", "sluice-core"]
+[project.optional-dependencies]
+litellm = ["openai>=1"]
+langfuse = ["langfuse>=3"]
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["sluice_ai_gateway"]

@@ -1,0 +1,10 @@
+[project]
+name = "sluice-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.110", "uvicorn", "sluice-core", "sluice-contracts", "sluice-database", "sluice-agents", "sluice-guardrails", "sluice-sql-firewall", "sluice-view-builder", "sluice-ai-gateway"]
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["sluice_api"]

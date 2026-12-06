@@ -2,7 +2,7 @@
 
 **An AI-based data access platform for biosecurity research.**
 
-INFO 698 Capstone, University of Arizona · Abhishek Mohandas · Advisor: Dr. Dalal Alharthi
+INFO 698 Capstone, University of Arizona · Abhishek Mohandas · Advisor: Dr. Dalal Alharthi · Instructor: Dr. Nitika Sharma
 
 ---
 
@@ -223,8 +223,14 @@ Biosecurity Code - Final/
 For more detailed information, please see the project documents in [`docs/deliverables/`](docs/deliverables/):
 
 - [Project proposal](docs/deliverables/Sluice_AI_Based_Data_Access_Platform_TCP_for_Biosecurity_Research_Project_Proposal.pdf): the problem, objectives and plan
-- [Final report](<docs/deliverables/Sluice An AI-Based Data Access Platform for Biosecurity Research — Final Report.docx>): problem, related work, design, implementation, evaluation and results
+- [Final report](<docs/deliverables/Sluice An AI-Based Data Access Platform for Biosecurity Research report.docx>): problem, related work, design, implementation, evaluation and results
 - [iShowcase poster](docs/deliverables/Sluice_iShowcase_Poster.pptx)
+
+## Project background
+
+Sluice brings together two capstone research directions. The first, *"Can We Trust Our New AI Collaborators? Verifying the Integrity of Agentic Intelligence,"* asks whether the outputs and actions of AI agents can be verified before they are relied upon. The second, *"Can AI Know When a Researcher Crosses the Line? Agentic AI for Secure Access to Sensitive Biological Research,"* asks how AI can help govern access to sensitive biological data and recognize when a researcher's activity moves beyond its approved purpose.
+
+The project began under the first direction and, in consultation with the advisor, was broadened to integrate the second, as the two address complementary sides of the same problem: AI agents can only be trusted with sensitive data if their work is verified, and access to that data can only be governed at scale with agents that are trustworthy. Sluice therefore combines both. Its judge models, guardrails and deterministic enforcement keep agent decisions verifiable, while its tiered access controls and drift and collusion monitoring govern how researchers use sensitive biological data.
 
 ## Acknowledgements
 

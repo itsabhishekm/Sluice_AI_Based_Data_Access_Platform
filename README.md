@@ -65,7 +65,7 @@ The commands below are for **Windows PowerShell**, run from the project root. Wh
 ### 1. Get the code
 
 ```powershell
-cd "path\to\Biosecurity Code - Final"
+ git clone https://github.com/itsabhishekm/Sluice_AI_Based_Data_Access_Platform.git"
 ```
 
 ### 2. Create a virtual environment and install the packages
